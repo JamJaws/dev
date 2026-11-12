@@ -73,5 +73,5 @@ kdecode() {
   kubectl get secret "$secret" -o json "$@" \
     | jq -r '.data
               | to_entries[]
-              | "\(.key): \(.value | @base64d)"'
+              | "\(.key)=\(.value | @base64d)"'
 }
