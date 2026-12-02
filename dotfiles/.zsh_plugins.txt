@@ -1,0 +1,4 @@
+zsh-users/zsh-autosuggestions
+# History substring search expects syntax highlighting to load first.
+zsh-users/zsh-syntax-highlighting
+zsh-users/zsh-history-substring-search

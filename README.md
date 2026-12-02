@@ -2,25 +2,26 @@
 
 My dev config files etc.
 
-Update `.zshrc`
-
-```
-source "${HOME}/jamjaws/dev/.zshrc"
-```
-
 ## Shell setup
 
-#### ZSH Theme
+With Homebrew on your `PATH`, run these commands from the repository root:
 
-https://github.com/romkatv/powerlevel10k
+```sh
+brew bundle
+stow --target="$HOME" dotfiles
+```
 
-#### ZSH plugin manager
+Stow links the Antidote plugin list to `~/.zsh_plugins.txt`. If you set `ZDOTDIR`, use that directory as the Stow target instead.
 
-https://github.com/jandamm/zgenom
+Add this line to your existing `~/.zshrc` (or `$ZDOTDIR/.zshrc`). Keep any machine-specific configuration after it.
 
-#### More inspiration
+```zsh
+source "$HOME/jamjaws/dev/.zshrc"
+```
 
-https://github.com/unixorn/zsh-quickstart-kit
+Open a new Zsh session. Antidote installs the plugins on first use and caches the loader for later sessions. Edit `dotfiles/.zsh_plugins.txt` to change the list and run `antidote update` when you want to update the plugins. Starship supplies the prompt, fzf searches history with Ctrl-R, and Up/Down searches for commands containing the text you typed.
+
+If you previously initialized Powerlevel10k or zgenom in your own `~/.zshrc`, remove those initialization lines when switching to this setup.
 
 ## git
 
