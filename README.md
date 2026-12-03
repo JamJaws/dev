@@ -1,27 +1,25 @@
 # dev
 
-My dev config files etc.
+Shared Zsh settings and Git defaults.
 
-## Shell setup
+## Zsh
 
-With Homebrew on your `PATH`, run these commands from the repository root:
+From the checkout that holds your Brewfile and Antidote manifest, install the tools and link the manifest:
 
 ```sh
 brew bundle
-stow --target="$HOME" dotfiles
+stow --target="${ZDOTDIR:-$HOME}" dotfiles
 ```
 
-Stow links the Antidote plugin list to `~/.zsh_plugins.txt`. If you set `ZDOTDIR`, use that directory as the Stow target instead.
-
-Add this line to your existing `~/.zshrc` (or `$ZDOTDIR/.zshrc`). Keep any machine-specific configuration after it.
+Add this line to your local `~/.zshrc` (or `$ZDOTDIR/.zshrc`), then source any private shell settings after it:
 
 ```zsh
 source "$HOME/jamjaws/dev/.zshrc"
 ```
 
-Open a new Zsh session. Antidote installs the plugins on first use and caches the loader for later sessions. Edit `dotfiles/.zsh_plugins.txt` to change the list and run `antidote update` when you want to update the plugins. Starship supplies the prompt, fzf searches history with Ctrl-R, and Up/Down searches for commands containing the text you typed.
+Open a new Zsh session. Antidote reads `.zsh_plugins.txt` from the Stow target. Homebrew’s completion directory is on `fpath` before `compinit` runs, so installed completions work for commands such as `kubectl` and its `k` alias. Use Ctrl-R for fzf history search or type part of a command and press ↑ for substring search.
 
-If you previously initialized Powerlevel10k or zgenom in your own `~/.zshrc`, remove those initialization lines when switching to this setup.
+Install Ghostty separately with `brew install --cask ghostty` if you use it as your terminal. When migrating from Powerlevel10k or zgenom, remove their initialization from your local `.zshrc`.
 
 ## git
 
@@ -38,7 +36,3 @@ Configure git to use the full path:
 ```shell
 git config --global gpg.program /usr/local/bin/gpg
 ```
-
-## bindkey
-
-To find bindkey run `cat` then type the button combination. 

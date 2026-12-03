@@ -7,10 +7,10 @@ if (( $+commands[brew] )); then
   brew_prefix=${HOMEBREW_PREFIX:-$(brew --prefix)}
   typeset -U fpath
   fpath=("$brew_prefix/share/zsh/site-functions" "${fpath[@]}")
-  source "$brew_prefix/opt/antidote/share/antidote/antidote.zsh"
+  antidote_init="$brew_prefix/opt/antidote/share/antidote/antidote.zsh"
   unset brew_prefix
-elif [[ -r "${ZDOTDIR:-$HOME}/.antidote/antidote.zsh" ]]; then
-  source "${ZDOTDIR:-$HOME}/.antidote/antidote.zsh"
+else
+  antidote_init="${ZDOTDIR:-$HOME}/.antidote/antidote.zsh"
 fi
 
 autoload -Uz compinit
@@ -20,9 +20,10 @@ compinit
 (( $+commands[fzf] )) && source <(fzf --zsh)
 (( $+commands[starship] )) && eval "$(starship init zsh)"
 
-if (( $+functions[antidote] )); then
-  antidote load
+if [[ -r "$antidote_init" && -r "${ZDOTDIR:-$HOME}/.zsh_plugins.txt" ]]; then
+  source "$antidote_init" && antidote load
 fi
+unset antidote_init
 
 if (( $+widgets[history-substring-search-up] )); then
   bindkey '^[[A' history-substring-search-up
