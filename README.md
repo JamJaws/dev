@@ -21,18 +21,13 @@ Open a new Zsh session. Antidote reads `.zsh_plugins.txt` from the Stow target. 
 
 Install Ghostty separately with `brew install --cask ghostty` if you use it as your terminal. When migrating from Powerlevel10k or zgenom, remove their initialization from your local `.zshrc`.
 
-## git
+## Git
 
-Tell git where it can find gpg (fix for obsidian git to be able to commit).
+Include the shared defaults near the top of your local `~/.gitconfig`:
 
-Find gpg path:
-
-```shell
-type gpg
+```gitconfig
+[include]
+    path = ~/jamjaws/dev/.gitconfig
 ```
 
-Configure git to use the full path:
-
-```shell
-git config --global gpg.program /usr/local/bin/gpg
-```
+Keep your email, signing key, signing format, and any directory-specific includes in that local file after the shared include.
