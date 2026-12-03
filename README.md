@@ -1,43 +1,26 @@
 # dev
 
-My dev config files etc.
+Shared Zsh settings and Git defaults.
 
-Update `.zshrc`
+## Zsh
 
-```
-source "${HOME}/jamjaws/dev/.zshrc"
-```
+Add this line to your local `~/.zshrc` (or `$ZDOTDIR/.zshrc`), then source any private shell settings after it:
 
-## Shell setup
-
-#### ZSH Theme
-
-https://github.com/romkatv/powerlevel10k
-
-#### ZSH plugin manager
-
-https://github.com/jandamm/zgenom
-
-#### More inspiration
-
-https://github.com/unixorn/zsh-quickstart-kit
-
-## git
-
-Tell git where it can find gpg (fix for obsidian git to be able to commit).
-
-Find gpg path:
-
-```shell
-type gpg
+```zsh
+source "$HOME/jamjaws/dev/.zshrc"
 ```
 
-Configure git to use the full path:
+Keep Homebrew completion paths, `compinit`, fzf, and Starship initialization in your local `.zshrc`. The shared file provides shell options, Option-arrow word navigation, the `k` alias, and `kdecode`.
 
-```shell
-git config --global gpg.program /usr/local/bin/gpg
+To use Ghostty as your terminal, install it with `brew install --cask ghostty`.
+
+## Git
+
+Include the shared defaults near the top of your local `~/.gitconfig`:
+
+```gitconfig
+[include]
+    path = ~/jamjaws/dev/.gitconfig
 ```
 
-## bindkey
-
-To find bindkey run `cat` then type the button combination. 
+Keep your email, signing key, signing format, and any directory-specific includes in that local file after the shared include.
