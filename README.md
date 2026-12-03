@@ -10,7 +10,7 @@ Add this line to your local `~/.zshrc` (or `$ZDOTDIR/.zshrc`), then source any p
 source "$HOME/jamjaws/dev/.zshrc"
 ```
 
-The shared config enables Zsh completion, including Homebrew completions for tools such as `kubectl` and its `k` alias. When installed, fzf provides Ctrl-R history search and Starship supplies the prompt.
+Keep Homebrew completion paths, `compinit`, fzf, and Starship initialization in your local `.zshrc`. The shared file provides shell options, Option-arrow word navigation, the `k` alias, and `kdecode`.
 
 To use Ghostty as your terminal, install it with `brew install --cask ghostty`.
 
